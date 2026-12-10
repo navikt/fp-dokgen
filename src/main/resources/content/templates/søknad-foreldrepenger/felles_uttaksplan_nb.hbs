@@ -11,12 +11,12 @@
 {{#switch søker.morsAktivitet}}
     {{~#case "ARBEID"~}}Arbeid{{~/case~}}
     {{~#case "UTDANNING"~}}Utdanning{{~/case~}}
-    {{~#case "KVALPROG"~}}Kvalifiseringsprogram{{~/case~}}
-    {{~#case "INTROPROG"~}}Introduksjonsprogram{{~/case~}}
-    {{~#case "TRENGER_HJELP"~}}Trenger hjelp{{~/case~}}
+    {{~#case "KVALPROG"~}}Kvalifiseringsprogrammet{{~/case~}}
+    {{~#case "INTROPROG"~}}Introduksjonsprogrammet{{~/case~}}
+    {{~#case "TRENGER_HJELP"~}}For syk til å ta seg av barnet{{~/case~}}
     {{~#case "INNLAGT"~}}Innlagt på helseinstitusjon{{~/case~}}
     {{~#case "ARBEID_OG_UTDANNING"~}}Arbeid og utdanning{{~/case~}}
-    {{~#case "UFØRE"~}}uføretrygdet{{~/case~}}
+    {{~#case "UFØRE"~}}Ufør{{~/case~}}
     {{~#case "IKKE_OPPGITT"~}}Ikke oppgitt{{~/case~}}
 {{/switch}}
 {{~/inline~}}
@@ -41,8 +41,8 @@ Du har søkt om endring{{#if perioder.0.fom}} fra og med {{norwegian-date period
 <strong>{{#if søker.overføringÅrsak}}Overføring av {{/if}}{{> felles-konto}} {{norwegian-date fom}} - {{norwegian-date tom}} ({{antall-virkedager fom tom}} virkedager)</strong>
 {{/if}}
 <ul style="margin-top: -10px;">
-    <li>{{#if (and søker.kontoType søker.morsAktivitet)}}Hvilken del av foreldrepengene tas ut: {{> felles-konto}} {{#eq søker.morsAktivitet "IKKE_OPPGITT"}}uten{{else}}med{{/eq}} aktivitetskrav{{/if}}</li>
-    <li>{{#if (and søker.morsAktivitet (neq søker.morsAktivitet "IKKE_OPPGITT"))}}Mors aktivitet i perioden: {{> felles-mors-aktivitet}}{{/if}}</li>
+    <li>{{#if (and søker.morsAktivitet (or (eq søker.kontoType "FELLESPERIODE") (eq søker.kontoType "FORELDREPENGER")))}}Hvilken del av foreldrepengene tas ut: {{> felles-konto}} {{#eq søker.morsAktivitet "IKKE_OPPGITT"}}uten{{else}}med{{/eq}} aktivitetskrav{{/if}}</li>
+    <li>{{#if (and søker.morsAktivitet (neq søker.morsAktivitet "IKKE_OPPGITT"))}}{{#if (and (eq søker.kontoType "FEDREKVOTE") (or (eq søker.morsAktivitet "TRENGER_HJELP") (eq søker.morsAktivitet "INNLAGT")))}}Årsak til uttak av kvote: {{#eq søker.morsAktivitet "TRENGER_HJELP"}}Mor er for syk til å ta seg av barnet{{else}}Mor er innlagt på helseinstitusjon{{/eq}}{{else}}Mors aktivitet i perioden: {{> felles-mors-aktivitet}}{{/if}}{{/if}}</li>
     {{~#unless (or søker.utsettelseÅrsak søker.overføringÅrsak)~}}
     <li>{{#neq søker.samtidigUttak undefined}}{{> utils/sporsmal-svar-ja-nei value=true label="Skal annen forelder ha foreldrepenger i samme periode"}}{{/neq}}</li>
     <li>{{#neq søker.samtidigUttak undefined}}Din prosent med foreldrepenger: {{trim-decimal søker.samtidigUttak}}{{/neq}}</li>

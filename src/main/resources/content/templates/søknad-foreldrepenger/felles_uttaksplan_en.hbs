@@ -13,7 +13,7 @@
     {{~#case "UTDANNING"~}}Education{{~/case~}}
     {{~#case "KVALPROG"~}}Qualification programme{{~/case~}}
     {{~#case "INTROPROG"~}}Introduction programme{{~/case~}}
-    {{~#case "TRENGER_HJELP"~}}Needs help{{~/case~}}
+    {{~#case "TRENGER_HJELP"~}}Too sick to take care of the child{{~/case~}}
     {{~#case "INNLAGT"~}}Admitted to healthcare institution{{~/case~}}
     {{~#case "ARBEID_OG_UTDANNING"~}}Work and education{{~/case~}}
     {{~#case "UFØRE"~}}Disability benefits{{~/case~}}
@@ -41,8 +41,8 @@ You applied for a change{{#if perioder.0.fom}} from {{norwegian-date perioder.0.
 <strong>{{#if søker.overføringÅrsak}}Transfer of {{/if}}{{> felles-konto}} {{norwegian-date fom}} - {{norwegian-date tom}} ({{antall-virkedager fom tom}} business days)</strong>
 {{/if}}
 <ul style="margin-top: -10px;">
-    <li>{{#if (and søker.kontoType søker.morsAktivitet)}}Which part of the parental benefit is taken out: {{> felles-konto}} {{#eq søker.morsAktivitet "IKKE_OPPGITT"}}without{{else}}with{{/eq}} activity requirement{{/if}}</li>
-    <li>{{#if (and søker.morsAktivitet (neq søker.morsAktivitet "IKKE_OPPGITT"))}}Mother's activity during the period: {{> felles-mors-aktivitet}}{{/if}}</li>
+    <li>{{#if (and søker.morsAktivitet (or (eq søker.kontoType "FELLESPERIODE") (eq søker.kontoType "FORELDREPENGER")))}}Which part of the parental benefit is taken out: {{> felles-konto}} {{#eq søker.morsAktivitet "IKKE_OPPGITT"}}without{{else}}with{{/eq}} activity requirement{{/if}}</li>
+    <li>{{#if (and søker.morsAktivitet (neq søker.morsAktivitet "IKKE_OPPGITT"))}}{{#if (and (eq søker.kontoType "FEDREKVOTE") (or (eq søker.morsAktivitet "TRENGER_HJELP") (eq søker.morsAktivitet "INNLAGT")))}}Reason for taking the quota: {{#eq søker.morsAktivitet "TRENGER_HJELP"}}The mother is too sick to take care of the child{{else}}The mother is admitted to a healthcare institution{{/eq}}{{else}}Mother's activity during the period: {{> felles-mors-aktivitet}}{{/if}}{{/if}}</li>
     {{~#unless (or søker.utsettelseÅrsak søker.overføringÅrsak)~}}
     <li>{{#neq søker.samtidigUttak undefined}}{{> utils/sporsmal-svar-yes-no value=true label="Should the other parent receive parental benefit in the same period"}}{{/neq}}</li>
     <li>{{#neq søker.samtidigUttak undefined}}Your percentage of parental benefit: {{trim-decimal søker.samtidigUttak}}{{/neq}}</li>
