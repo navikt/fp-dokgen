@@ -29,60 +29,74 @@
     }
   },
   "uttaksplan": {
-    "uttaksperioder": [
+    "perioder": [
       {
-        "type": "utsettelse",
         "fom": "2025-08-15",
         "tom": "2025-08-18",
-        "årsak": "FRI",
-        "erArbeidstaker": true
+        "søker": {
+          "forelder": "FAR_MEDMOR",
+          "utsettelseÅrsak": "FRI",
+          "flerbarnsdager": false
+        }
       },
       {
-        "type": "uttak",
         "fom": "2026-03-27",
         "tom": "2026-09-24",
-        "konto": "FORELDREPENGER",
-        "morsAktivitetIPerioden": "ARBEID",
-        "ønskerGradering": false
+        "søker": {
+          "forelder": "FAR_MEDMOR",
+          "kontoType": "FORELDREPENGER",
+          "morsAktivitet": "ARBEID",
+          "flerbarnsdager": false
+        }
       },
       {
-        "type": "uttak",
         "fom": "2026-03-27",
         "tom": "2026-09-24",
-        "konto": "FORELDREPENGER",
-        "morsAktivitetIPerioden": "ARBEID",
-        "ønskerGradering": false
+        "søker": {
+          "forelder": "FAR_MEDMOR",
+          "kontoType": "FORELDREPENGER",
+          "morsAktivitet": "ARBEID",
+          "flerbarnsdager": false
+        }
       },
       {
-        "type": "uttak",
         "fom": "2026-03-27",
         "tom": "2026-09-24",
-        "konto": "FORELDREPENGER",
-        "ønskerGradering": false
+        "søker": {
+          "forelder": "FAR_MEDMOR",
+          "kontoType": "FORELDREPENGER",
+          "flerbarnsdager": false
+        }
       },
       {
-        "type": "uttak",
         "fom": "2026-03-27",
         "tom": "2026-09-24",
-        "konto": "FORELDREPENGER",
-        "morsAktivitetIPerioden": "ARBEID",
-        "ønskerGradering": false
+        "søker": {
+          "forelder": "FAR_MEDMOR",
+          "kontoType": "FORELDREPENGER",
+          "morsAktivitet": "ARBEID",
+          "flerbarnsdager": false
+        }
       },
       {
-        "type": "uttak",
         "fom": "2026-03-27",
         "tom": "2026-09-24",
-        "konto": "FORELDREPENGER",
-        "morsAktivitetIPerioden": "ARBEID",
-        "ønskerGradering": false
+        "søker": {
+          "forelder": "FAR_MEDMOR",
+          "kontoType": "FORELDREPENGER",
+          "morsAktivitet": "ARBEID",
+          "flerbarnsdager": false
+        }
       },
       {
-        "type": "uttak",
         "fom": "2026-03-27",
         "tom": "2026-09-24",
-        "konto": "FORELDREPENGER",
-        "morsAktivitetIPerioden": "ARBEID",
-        "ønskerGradering": false
+        "søker": {
+          "forelder": "FAR_MEDMOR",
+          "kontoType": "FORELDREPENGER",
+          "morsAktivitet": "ARBEID",
+          "flerbarnsdager": false
+        }
       }
     ]
   },

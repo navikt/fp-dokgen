@@ -30,7 +30,7 @@ import no.nav.foreldrepenger.fpdokgen.tjenester.dokumentgenerator.jsonschema.Jso
 import no.nav.foreldrepenger.fpdokgen.tjenester.dokumentgenerator.pdf.PdfGeneratorTjeneste;
 import no.nav.foreldrepenger.fpdokgen.tjenester.dokumentgenerator.utils.JacksonUtil;
 
-class FellesUttaksplanKvitteringTest {
+class UttaksplanKvitteringTest {
 
     private static final String NY_PLAN = """
         {
@@ -91,42 +91,6 @@ class FellesUttaksplanKvitteringTest {
             });
         }
         assertThat(JacksonUtil.JSON_MAPPER.writeValueAsString(data)).isEqualTo(original);
-    }
-
-    @ParameterizedTest
-    @MethodSource("søknader")
-    void fraværende_og_null_perioder_beholder_gammel_visning(BrevMal mal, Språk språk) {
-        var data = data(mal);
-        var utenPerioder = compileContent(mal, språk, data);
-        plan(data).put("perioder", null);
-
-        assertThat(compileContent(mal, språk, data)).isEqualTo(utenPerioder);
-    }
-
-    @ParameterizedTest
-    @MethodSource("søknader")
-    void tom_ny_plan_overstyrer_gammel_plan(BrevMal mal, Språk språk) {
-        var data = data(mal);
-        var plan = plan(data);
-        plan.put("perioder", List.of());
-        var medGammelPlan = compileContent(mal, språk, data);
-        plan.remove("uttaksperioder");
-
-        assertThat(compileContent(mal, språk, data)).isEqualTo(medGammelPlan);
-        assertThat(medGammelPlan).doesNotContain("virkedager)", "business days)", "verkedagar)", "undefined", "null");
-    }
-
-    @ParameterizedTest
-    @MethodSource("søknader")
-    void ny_plan_overstyrer_motstridende_gammel_plan(BrevMal mal, Språk språk) {
-        var data = data(mal);
-        var nyPlan = getJsonMapFromString(NY_PLAN);
-        nyPlan.put("uttaksperioder", plan(data).get("uttaksperioder"));
-        data.put("uttaksplan", nyPlan);
-        var beggePlaner = compileContent(mal, språk, data);
-        nyPlan.remove("uttaksperioder");
-
-        assertThat(compileContent(mal, språk, data)).isEqualTo(beggePlaner);
     }
 
     @ParameterizedTest

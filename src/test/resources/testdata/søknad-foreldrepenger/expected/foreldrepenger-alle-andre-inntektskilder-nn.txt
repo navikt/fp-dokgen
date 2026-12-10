@@ -116,164 +116,90 @@ Opplysningane er henta frå Einingsregisteret i Brønnøysundregistera. Desse bl
 Du har søkt om endring frå og med 23.08.2025. Planen viser berre endringane du har søkt og ikkje det du er innvilga tidlegare.
 </div>
 <div class="no-page-break">
-<strong>Foreldrepengar før fødsel 23.08.2025 - 07.09.2025 (10 virkedager)</strong>
+<strong>Foreldrepengar før fødsel 23.08.2025 - 07.09.2025 (10 verkedagar)</strong>
 <ul style="margin-top: -10px;">
-    <!-- Uttaksperiode spesifikke attributter -->
+    <li></li>
+    <li></li><li></li>
     <li></li>
     <li></li>
-    <li></li>
-    <li></li>
-    <li></li>
-    <!-- Gradering -->
-    <li></li><!-- Overføring -->
-    <li></li>
-    <!-- Opphold -->
-    <li></li>
-    <!-- Utsettelse -->
-    <li></li>
+    <li>Skal kombinere foreldrepengane med arbeid: <strong>Nei</strong></li><li></li>
     <li></li>
 </ul>
 </div>
 <div class="no-page-break">
-<strong>Utsettelse 08.09.2025 - 19.09.2025</strong>
+<strong>Utsetjing 08.09.2025 - 19.09.2025</strong>
 <ul style="margin-top: -10px;">
-    <!-- Uttaksperiode spesifikke attributter -->
     <li></li>
-    <li>Moras aktivitet i perioden: Arbeid</li>
-    <li></li>
-    <li></li>
-    <li></li>
-    <!-- Gradering -->
-    <li></li><!-- Overføring -->
-    <li></li>
-    <!-- Opphold -->
-    <li></li>
-    <!-- Utsettelse -->
-    <li></li>
+    <li>Moras aktivitet i perioden: Arbeid</li><li></li>
     <li></li>
 </ul>
 </div>
 <div class="no-page-break">
 <strong>Periode utan uttak 01.09.2025 - 19.09.2025</strong>
 <ul style="margin-top: -10px;">
-    <!-- Uttaksperiode spesifikke attributter -->
     <li></li>
-    <li></li>
-    <li></li>
-    <li></li>
-    <li></li>
-    <!-- Gradering -->
-    <li></li><!-- Overføring -->
-    <li></li>
-    <!-- Opphold -->
-    <li></li>
-    <!-- Utsettelse -->
-    <li></li>
+    <li></li><li></li>
     <li></li>
 </ul>
 </div>
 <div class="no-page-break">
-<strong>Fedrekvote 15.09.2025 - 26.09.2025 (10 virkedager)</strong>
+<strong>Fedrekvote 15.09.2025 - 26.09.2025 (10 verkedagar)</strong>
 <ul style="margin-top: -10px;">
-    <!-- Uttaksperiode spesifikke attributter -->
+    <li></li>
+    <li></li><li></li>
     <li></li>
     <li></li>
-    <li>Skal annan forelder ha foreldrepengar i same periode: <strong>Nei</strong></li>
-    <li></li>
-    <li>Skal bruke fleirbarnsdager: <strong>Nei</strong></li>
-    <!-- Gradering -->
-    <li>Skal kombinere foreldrepengane med arbeid: <strong>Nei</strong></li><!-- Overføring -->
-    <li></li>
-    <!-- Opphold -->
-    <li></li>
-    <!-- Utsettelse -->
-    <li></li>
+    <li>Skal kombinere foreldrepengane med arbeid: <strong>Nei</strong></li><li></li>
     <li></li>
 </ul>
 </div>
 <div class="no-page-break">
-<strong>Fellesperiode 15.09.2025 - 26.09.2025 (10 virkedager)</strong>
+<strong>Fellesperiode 15.09.2025 - 26.09.2025 (10 verkedagar)</strong>
 <ul style="margin-top: -10px;">
-    <!-- Uttaksperiode spesifikke attributter -->
     <li>Kva del av foreldrepengane vert tatt ut: Fellesperiode med aktivitetskrav</li>
-    <li>Moras aktivitet i perioden: Arbeid</li>
+    <li>Moras aktivitet i perioden: Arbeid</li><li></li>
     <li></li>
     <li></li>
-    <li></li>
-    <!-- Gradering -->
-    <li>Skal kombinere foreldrepengane med arbeid: <strong>Nei</strong></li><!-- Overføring -->
-    <li></li>
-    <!-- Opphold -->
-    <li></li>
-    <!-- Utsettelse -->
-    <li></li>
+    <li>Skal kombinere foreldrepengane med arbeid: <strong>Nei</strong></li><li></li>
     <li></li>
 </ul>
 </div>
 <div class="no-page-break">
-<strong>Fellesperiode 15.09.2025 - 26.09.2025 (10 virkedager)</strong>
+<strong>Fellesperiode 15.09.2025 - 26.09.2025 (10 verkedagar)</strong>
 <ul style="margin-top: -10px;">
-    <!-- Uttaksperiode spesifikke attributter -->
+    <li></li>
+    <li></li><li></li>
     <li></li>
     <li></li>
-    <li></li>
-    <li></li>
-    <li></li>
-    <!-- Gradering -->
-    <li>Skal kombinere foreldrepengane med arbeid: <strong>Nei</strong></li><!-- Overføring -->
-    <li></li>
-    <!-- Opphold -->
-    <li></li>
-    <!-- Utsettelse -->
-    <li></li>
+    <li>Skal kombinere foreldrepengane med arbeid: <strong>Nei</strong></li><li></li>
     <li></li>
 </ul>
 </div>
 <div class="no-page-break">
-<strong>Fellesperiode 26.09.2025 - 15.01.2026 (80 virkedager)</strong>
+<strong>Fellesperiode 26.09.2025 - 15.01.2026 (80 verkedagar)</strong>
 <ul style="margin-top: -10px;">
-    <!-- Uttaksperiode spesifikke attributter -->
     <li>Kva del av foreldrepengane vert tatt ut: Fellesperiode med aktivitetskrav</li>
-    <li>Moras aktivitet i perioden: Arbeid</li>
+    <li>Moras aktivitet i perioden: Arbeid</li><li></li>
     <li></li>
     <li></li>
-    <li></li>
-    <!-- Gradering -->
-    <li>Skal kombinere foreldrepengane med arbeid: <strong>Ja</strong></li>
-    <li>Kor skal du jobbe: Kåre og Anne-Ma&#x27;s snekker og dryss AS (12312312)</li><!-- TODO: Alltid orgnumre.[0] også.. -->
+    <li>Skal kombinere foreldrepengane med arbeid: <strong>Ja</strong></li><li>Kor skal du jobbe: Kåre og Anne-Ma&#x27;s snekker og dryss AS (12312312)</li>
     <li></li>
     <li></li>
-    <li>Oppgitt prosent i arbeid: 50</li>
-<!-- Overføring -->
-    <li></li>
-    <!-- Opphold -->
-    <li></li>
-    <!-- Utsettelse -->
-    <li></li>
+    <li>Oppgitt prosent i arbeid: 50</li><li></li>
     <li></li>
 </ul>
 </div>
 <div class="no-page-break">
-<strong>Fedrekvote 20.03.2026 - 15.10.2026 (150 virkedager)</strong>
+<strong>Fedrekvote 20.03.2026 - 15.10.2026 (150 verkedagar)</strong>
 <ul style="margin-top: -10px;">
-    <!-- Uttaksperiode spesifikke attributter -->
+    <li></li>
+    <li></li><li></li>
     <li></li>
     <li></li>
+    <li>Skal kombinere foreldrepengane med arbeid: <strong>Ja</strong></li><li>Kor skal du jobbe: (987654321)</li>
     <li></li>
     <li></li>
-    <li></li>
-    <!-- Gradering -->
-    <li>Skal kombinere foreldrepengane med arbeid: <strong>Ja</strong></li>
-    <li>Kor skal du jobbe: (987654321)</li><!-- TODO: Alltid orgnumre.[0] også.. -->
-    <li></li>
-    <li></li>
-    <li>Oppgitt prosent i arbeid: 50</li>
-<!-- Overføring -->
-    <li></li>
-    <!-- Opphold -->
-    <li></li>
-    <!-- Utsettelse -->
-    <li></li>
+    <li>Oppgitt prosent i arbeid: 50</li><li></li>
     <li></li>
 </ul>
 </div>

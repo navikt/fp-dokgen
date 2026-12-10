@@ -64,40 +64,24 @@ Du har søkt om 80 prosent foreldrepengar.
 Perioden som startar på termin vert endra til å starte frå fødselsdato når barnet blir født: Ja
 </div>
 <div class="no-page-break">
-<strong>Medmorkvote 18.09.2025 - 12.12.2025 (62 virkedager)</strong>
+<strong>Medmorkvote 18.09.2025 - 12.12.2025 (62 verkedagar)</strong>
 <ul style="margin-top: -10px;">
-    <!-- Uttaksperiode spesifikke attributter -->
     <li></li>
+    <li></li><li></li>
     <li></li>
-    <li>Skal annan forelder ha foreldrepengar i same periode: <strong>Nei</strong></li>
-    <li></li>
-    <li>Skal bruke fleirbarnsdager: <strong>Ja</strong></li>
-    <!-- Gradering -->
-    <li>Skal kombinere foreldrepengane med arbeid: <strong>Nei</strong></li><!-- Overføring -->
-    <li></li>
-    <!-- Opphold -->
-    <li></li>
-    <!-- Utsettelse -->
-    <li></li>
+    <li>Skal bruke fleirbarnsdagar: <strong>Ja</strong></li>
+    <li>Skal kombinere foreldrepengane med arbeid: <strong>Nei</strong></li><li></li>
     <li></li>
 </ul>
 </div>
 <div class="no-page-break">
-<strong>Fellesperiode 15.12.2025 - 31.12.2025 (13 virkedager)</strong>
+<strong>Fellesperiode 15.12.2025 - 31.12.2025 (13 verkedagar)</strong>
 <ul style="margin-top: -10px;">
-    <!-- Uttaksperiode spesifikke attributter -->
     <li>Kva del av foreldrepengane vert tatt ut: Fellesperiode med aktivitetskrav</li>
-    <li>Moras aktivitet i perioden: Arbeid</li>
-    <li>Skal annan forelder ha foreldrepengar i same periode: <strong>Nei</strong></li>
+    <li>Moras aktivitet i perioden: Arbeid</li><li></li>
     <li></li>
-    <li>Skal bruke fleirbarnsdager: <strong>Nei</strong></li>
-    <!-- Gradering -->
-    <li>Skal kombinere foreldrepengane med arbeid: <strong>Nei</strong></li><!-- Overføring -->
     <li></li>
-    <!-- Opphold -->
-    <li></li>
-    <!-- Utsettelse -->
-    <li></li>
+    <li>Skal kombinere foreldrepengane med arbeid: <strong>Nei</strong></li><li></li>
     <li></li>
 </ul>
 </div>
