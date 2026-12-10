@@ -241,9 +241,9 @@ class FellesUttaksplanKvitteringTest {
 
         var innhold = compileContent(mal, språk, data);
         var årsak = switch (språk) {
-            case BOKMÅL -> "Årsak til uttak av kvote: Mor er for syk til å ta seg av barnet";
-            case NYNORSK -> "Årsak til uttak av kvote: Mor er for sjuk til å ta seg av barnet";
-            case ENGELSK -> "Reason for taking the quota: The mother is too sick to take care of the child";
+            case BOKMÅL -> "Årsak: Mor er for syk til å ta seg av barnet";
+            case NYNORSK -> "Årsak: Mor er for sjuk til å ta seg av barnet";
+            case ENGELSK -> "Reason: The mother is too sick to take care of the child";
         };
 
         assertThat(innhold).contains(årsak)
@@ -258,9 +258,9 @@ class FellesUttaksplanKvitteringTest {
 
         var innhold = compileContent(mal, språk, data);
         var årsak = switch (språk) {
-            case BOKMÅL -> "Årsak til uttak av kvote: Mor er innlagt på helseinstitusjon";
-            case NYNORSK -> "Årsak til uttak av kvote: Mor er innlagt på helseinstitusjon";
-            case ENGELSK -> "Reason for taking the quota: The mother is admitted to a healthcare institution";
+            case BOKMÅL -> "Årsak: Mor er innlagt på helseinstitusjon";
+            case NYNORSK -> "Årsak: Mor er innlagt på helseinstitusjon";
+            case ENGELSK -> "Reason: The mother is admitted to a healthcare institution";
         };
 
         assertThat(innhold).contains(årsak)
