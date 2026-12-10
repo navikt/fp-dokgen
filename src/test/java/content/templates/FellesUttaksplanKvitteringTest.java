@@ -17,6 +17,7 @@ import org.apache.pdfbox.text.PDFTextStripper;
 import org.jboss.weld.environment.se.Weld;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.CsvSource;
 import org.junit.jupiter.params.provider.MethodSource;
 
 import content.support.BrevMal;
@@ -233,6 +234,76 @@ class FellesUttaksplanKvitteringTest {
     }
 
     @ParameterizedTest
+    @MethodSource("søknader")
+    void fedrekvote_med_mors_helseutfordring_viser_årsak(BrevMal mal, Språk språk) {
+        var data = data(mal);
+        settUttaksperiode(data, "FEDREKVOTE", "TRENGER_HJELP");
+
+        var innhold = compileContent(mal, språk, data);
+        var årsak = switch (språk) {
+            case BOKMÅL -> "Årsak: Mor er for syk til å ta seg av barnet";
+            case NYNORSK -> "Årsak: Mor er for sjuk til å ta seg av barnet";
+            case ENGELSK -> "Reason: The mother is too sick to take care of the child";
+        };
+
+        assertThat(innhold).contains(årsak)
+            .doesNotContain("aktivitetskrav", "activity requirement", "Mors aktivitet", "Moras aktivitet", "Mother's activity");
+    }
+
+    @ParameterizedTest
+    @MethodSource("søknader")
+    void fedrekvote_med_mor_innlagt_viser_årsak(BrevMal mal, Språk språk) {
+        var data = data(mal);
+        settUttaksperiode(data, "FEDREKVOTE", "INNLAGT");
+
+        var innhold = compileContent(mal, språk, data);
+        var årsak = switch (språk) {
+            case BOKMÅL -> "Årsak: Mor er innlagt på helseinstitusjon";
+            case NYNORSK -> "Årsak: Mor er innlagt på helseinstitusjon";
+            case ENGELSK -> "Reason: The mother is admitted to a healthcare institution";
+        };
+
+        assertThat(innhold).contains(årsak)
+            .doesNotContain("aktivitetskrav", "activity requirement", "Mors aktivitet", "Moras aktivitet", "Mother's activity");
+    }
+
+    @ParameterizedTest
+    @MethodSource("søknader")
+    void fellesperiode_med_mors_helseutfordring_viser_aktivitetskrav_og_aktivitet(BrevMal mal, Språk språk) {
+        var data = data(mal);
+        settUttaksperiode(data, "FELLESPERIODE", "TRENGER_HJELP");
+
+        var innhold = compileContent(mal, språk, data);
+        var aktivitetskrav = switch (språk) {
+            case BOKMÅL -> "Fellesperiode med aktivitetskrav";
+            case NYNORSK -> "Fellesperiode med aktivitetskrav";
+            case ENGELSK -> "Shared period with activity requirement";
+        };
+        var morsAktivitet = switch (språk) {
+            case BOKMÅL -> "Mors aktivitet i perioden: For syk til å ta seg av barnet";
+            case NYNORSK -> "Moras aktivitet i perioden: For sjuk til å ta seg av barnet";
+            case ENGELSK -> "Mother's activity during the period: Too sick to take care of the child";
+        };
+
+        assertThat(innhold).contains(aktivitetskrav, morsAktivitet);
+    }
+
+    @ParameterizedTest
+    @CsvSource({
+        "KVALPROG, Kvalifiseringsprogrammet",
+        "INTROPROG, Introduksjonsprogrammet",
+        "UFØRE, Ufør",
+        "TRENGER_HJELP, For syk til å ta seg av barnet"
+    })
+    void mors_aktivitet_har_samme_tekst_som_søknaden(String morsAktivitet, String forventet) {
+        var mal = BrevMal.FORELDREPENGER_SØKNAD;
+        var data = data(mal);
+        settUttaksperiode(data, "FELLESPERIODE", morsAktivitet);
+
+        assertThat(compileContent(mal, Språk.BOKMÅL, data)).contains("Mors aktivitet i perioden: " + forventet + "</li>");
+    }
+
+    @ParameterizedTest
     @MethodSource("søknaderMedDekningsgradOgJustering")
     void ny_plan_kan_genereres_som_pdf(BrevMal mal, Språk språk, String dekningsgrad, boolean justertUttak) throws IOException {
         var data = data(mal);
@@ -300,6 +371,13 @@ class FellesUttaksplanKvitteringTest {
     private static Map<String, Object> data(BrevMal mal) {
         return new HashMap<>(getTestDataJson(mal, "",
             mal == BrevMal.FORELDREPENGER_SØKNAD ? "mor-1-AF-fødsel" : "endring-bfhr"));
+    }
+
+    private static void settUttaksperiode(Map<String, Object> data, String kontoType, String morsAktivitet) {
+        data.put("rolle", "FAR");
+        data.put("uttaksplan", Map.of("perioder", List.of(Map.of("fom", "2027-07-01", "tom", "2027-07-31",
+            "søker", Map.of("forelder", "FAR_MEDMOR", "kontoType", kontoType, "morsAktivitet", morsAktivitet,
+                "flerbarnsdager", false)))));
     }
 
     @SuppressWarnings("unchecked")

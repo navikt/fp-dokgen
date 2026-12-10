@@ -13,7 +13,7 @@
     {{~#case "UTDANNING"~}}Utdanning{{~/case~}}
     {{~#case "KVALPROG"~}}Kvalifiseringsprogram{{~/case~}}
     {{~#case "INTROPROG"~}}Introduksjonsprogram{{~/case~}}
-    {{~#case "TRENGER_HJELP"~}}Treng hjelp{{~/case~}}
+    {{~#case "TRENGER_HJELP"~}}For sjuk til å ta seg av barnet{{~/case~}}
     {{~#case "INNLAGT"~}}Innlagt på helseinstitusjon{{~/case~}}
     {{~#case "ARBEID_OG_UTDANNING"~}}Arbeid og utdanning{{~/case~}}
     {{~#case "UFØRE"~}}uføretrygda{{~/case~}}
@@ -41,8 +41,8 @@ Du har søkt om endring{{#if perioder.0.fom}} frå og med {{norwegian-date perio
 <strong>{{#if søker.overføringÅrsak}}Overføring av {{/if}}{{> felles-konto}} {{norwegian-date fom}} - {{norwegian-date tom}} ({{antall-virkedager fom tom}} verkedagar)</strong>
 {{/if}}
 <ul style="margin-top: -10px;">
-    <li>{{#if (and søker.kontoType søker.morsAktivitet)}}Kva del av foreldrepengane vert tatt ut: {{> felles-konto}} {{#eq søker.morsAktivitet "IKKE_OPPGITT"}}utan{{else}}med{{/eq}} aktivitetskrav{{/if}}</li>
-    <li>{{#if (and søker.morsAktivitet (neq søker.morsAktivitet "IKKE_OPPGITT"))}}Moras aktivitet i perioden: {{> felles-mors-aktivitet}}{{/if}}</li>
+    <li>{{#if (and søker.morsAktivitet (or (eq søker.kontoType "FELLESPERIODE") (eq søker.kontoType "FORELDREPENGER")))}}Kva del av foreldrepengane vert tatt ut: {{> felles-konto}} {{#eq søker.morsAktivitet "IKKE_OPPGITT"}}utan{{else}}med{{/eq}} aktivitetskrav{{/if}}</li>
+    <li>{{#if (and søker.morsAktivitet (neq søker.morsAktivitet "IKKE_OPPGITT"))}}{{#if (and (eq søker.kontoType "FEDREKVOTE") (or (eq søker.morsAktivitet "TRENGER_HJELP") (eq søker.morsAktivitet "INNLAGT")))}}Årsak: {{#eq søker.morsAktivitet "TRENGER_HJELP"}}Mor er for sjuk til å ta seg av barnet{{else}}Mor er innlagt på helseinstitusjon{{/eq}}{{else}}Moras aktivitet i perioden: {{> felles-mors-aktivitet}}{{/if}}{{/if}}</li>
     {{~#unless (or søker.utsettelseÅrsak søker.overføringÅrsak)~}}
     <li>{{#neq søker.samtidigUttak undefined}}{{> utils/sporsmal-svar-ja-nei value=true label="Skal annan forelder ha foreldrepengar i same periode"}}{{/neq}}</li>
     <li>{{#neq søker.samtidigUttak undefined}}Din prosent med foreldrepengar: {{trim-decimal søker.samtidigUttak}}{{/neq}}</li>
