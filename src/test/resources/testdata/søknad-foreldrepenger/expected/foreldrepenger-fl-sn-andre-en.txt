@@ -108,162 +108,88 @@ You applied for a change from 23.08.2025. The plan shows only the changes you ha
 <div class="no-page-break">
 <strong>Parental benefit before birth 23.08.2025 - 07.09.2025 (10 business days)</strong>
 <ul style="margin-top: -10px;">
-    <!-- Uttaksperiode spesifikke attributter -->
+    <li></li>
+    <li></li><li></li>
     <li></li>
     <li></li>
-    <li></li>
-    <li></li>
-    <li></li>
-    <!-- Gradering -->
-    <li></li><!-- Overføring -->
-    <li></li>
-    <!-- Opphold -->
-    <li></li>
-    <!-- Utsettelse -->
-    <li></li>
+    <li>Should combine parental benefit with work: <strong>No</strong></li><li></li>
     <li></li>
 </ul>
 </div>
 <div class="no-page-break">
 <strong>Postponement 08.09.2025 - 19.09.2025</strong>
 <ul style="margin-top: -10px;">
-    <!-- Uttaksperiode spesifikke attributter -->
     <li></li>
-    <li>Mother's activity during the period: Work</li>
-    <li></li>
-    <li></li>
-    <li></li>
-    <!-- Gradering -->
-    <li></li><!-- Overføring -->
-    <li></li>
-    <!-- Opphold -->
-    <li></li>
-    <!-- Utsettelse -->
-    <li></li>
+    <li>Mother's activity during the period: Work</li><li></li>
     <li></li>
 </ul>
 </div>
 <div class="no-page-break">
 <strong>Period without withdrawal 01.09.2025 - 19.09.2025</strong>
 <ul style="margin-top: -10px;">
-    <!-- Uttaksperiode spesifikke attributter -->
     <li></li>
-    <li></li>
-    <li></li>
-    <li></li>
-    <li></li>
-    <!-- Gradering -->
-    <li></li><!-- Overføring -->
-    <li></li>
-    <!-- Opphold -->
-    <li></li>
-    <!-- Utsettelse -->
-    <li></li>
+    <li></li><li></li>
     <li></li>
 </ul>
 </div>
 <div class="no-page-break">
 <strong>Paternal quota 15.09.2025 - 26.09.2025 (10 business days)</strong>
 <ul style="margin-top: -10px;">
-    <!-- Uttaksperiode spesifikke attributter -->
+    <li></li>
+    <li></li><li></li>
     <li></li>
     <li></li>
-    <li>Should the other parent receive parental benefit in the same period: <strong>No</strong></li>
-    <li></li>
-    <li>Should use multiple-child days: <strong>No</strong></li>
-    <!-- Gradering -->
-    <li>Should combine parental benefit with work: <strong>No</strong></li><!-- Overføring -->
-    <li></li>
-    <!-- Opphold -->
-    <li></li>
-    <!-- Utsettelse -->
-    <li></li>
+    <li>Should combine parental benefit with work: <strong>No</strong></li><li></li>
     <li></li>
 </ul>
 </div>
 <div class="no-page-break">
 <strong>Shared period 15.09.2025 - 26.09.2025 (10 business days)</strong>
 <ul style="margin-top: -10px;">
-    <!-- Uttaksperiode spesifikke attributter -->
     <li>Which part of the parental benefit is taken out: Shared period with activity requirement</li>
-    <li>Mother's activity during the period: Work</li>
+    <li>Mother's activity during the period: Work</li><li></li>
     <li></li>
     <li></li>
-    <li></li>
-    <!-- Gradering -->
-    <li>Should combine parental benefit with work: <strong>No</strong></li><!-- Overføring -->
-    <li></li>
-    <!-- Opphold -->
-    <li></li>
-    <!-- Utsettelse -->
-    <li></li>
+    <li>Should combine parental benefit with work: <strong>No</strong></li><li></li>
     <li></li>
 </ul>
 </div>
 <div class="no-page-break">
 <strong>Shared period 15.09.2025 - 26.09.2025 (10 business days)</strong>
 <ul style="margin-top: -10px;">
-    <!-- Uttaksperiode spesifikke attributter -->
+    <li></li>
+    <li></li><li></li>
     <li></li>
     <li></li>
-    <li></li>
-    <li></li>
-    <li></li>
-    <!-- Gradering -->
-    <li>Should combine parental benefit with work: <strong>No</strong></li><!-- Overføring -->
-    <li></li>
-    <!-- Opphold -->
-    <li></li>
-    <!-- Utsettelse -->
-    <li></li>
+    <li>Should combine parental benefit with work: <strong>No</strong></li><li></li>
     <li></li>
 </ul>
 </div>
 <div class="no-page-break">
 <strong>Shared period 26.09.2025 - 15.01.2026 (80 business days)</strong>
 <ul style="margin-top: -10px;">
-    <!-- Uttaksperiode spesifikke attributter -->
     <li>Which part of the parental benefit is taken out: Shared period with activity requirement</li>
-    <li>Mother's activity during the period: Work</li>
+    <li>Mother's activity during the period: Work</li><li></li>
     <li></li>
     <li></li>
-    <li></li>
-    <!-- Gradering -->
-    <li>Should combine parental benefit with work: <strong>Yes</strong></li>
-    <li>Where you will work: Kåre og Anne-Ma&#x27;s snekker og dryss AS (12312312)</li><!-- TODO: Always orgnumre.[0] too.. -->
+    <li>Should combine parental benefit with work: <strong>Yes</strong></li><li>Where you will work: Kåre og Anne-Ma&#x27;s snekker og dryss AS (12312312)</li>
     <li></li>
     <li></li>
-    <li>Specified employment percentage: 50</li>
-<!-- Overføring -->
-    <li></li>
-    <!-- Opphold -->
-    <li></li>
-    <!-- Utsettelse -->
-    <li></li>
+    <li>Specified employment percentage: 50</li><li></li>
     <li></li>
 </ul>
 </div>
 <div class="no-page-break">
 <strong>Paternal quota 20.03.2026 - 15.10.2026 (150 business days)</strong>
 <ul style="margin-top: -10px;">
-    <!-- Uttaksperiode spesifikke attributter -->
+    <li></li>
+    <li></li><li></li>
     <li></li>
     <li></li>
+    <li>Should combine parental benefit with work: <strong>Yes</strong></li><li>Where you will work: (987654321)</li>
     <li></li>
     <li></li>
-    <li></li>
-    <!-- Gradering -->
-    <li>Should combine parental benefit with work: <strong>Yes</strong></li>
-    <li>Where you will work: (987654321)</li><!-- TODO: Always orgnumre.[0] too.. -->
-    <li></li>
-    <li></li>
-    <li>Specified employment percentage: 50</li>
-<!-- Overføring -->
-    <li></li>
-    <!-- Opphold -->
-    <li></li>
-    <!-- Utsettelse -->
-    <li></li>
+    <li>Specified employment percentage: 50</li><li></li>
     <li></li>
 </ul>
 </div>

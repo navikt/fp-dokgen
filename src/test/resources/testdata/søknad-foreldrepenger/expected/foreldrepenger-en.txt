@@ -66,38 +66,22 @@ The period starting at the due date will be changed to start from the birth date
 <div class="no-page-break">
 <strong>Co-mother quota 18.09.2025 - 12.12.2025 (62 business days)</strong>
 <ul style="margin-top: -10px;">
-    <!-- Uttaksperiode spesifikke attributter -->
     <li></li>
-    <li></li>
-    <li>Should the other parent receive parental benefit in the same period: <strong>No</strong></li>
+    <li></li><li></li>
     <li></li>
     <li>Should use multiple-child days: <strong>Yes</strong></li>
-    <!-- Gradering -->
-    <li>Should combine parental benefit with work: <strong>No</strong></li><!-- Overføring -->
-    <li></li>
-    <!-- Opphold -->
-    <li></li>
-    <!-- Utsettelse -->
-    <li></li>
+    <li>Should combine parental benefit with work: <strong>No</strong></li><li></li>
     <li></li>
 </ul>
 </div>
 <div class="no-page-break">
 <strong>Shared period 15.12.2025 - 31.12.2025 (13 business days)</strong>
 <ul style="margin-top: -10px;">
-    <!-- Uttaksperiode spesifikke attributter -->
     <li>Which part of the parental benefit is taken out: Shared period with activity requirement</li>
-    <li>Mother's activity during the period: Work</li>
-    <li>Should the other parent receive parental benefit in the same period: <strong>No</strong></li>
+    <li>Mother's activity during the period: Work</li><li></li>
     <li></li>
-    <li>Should use multiple-child days: <strong>No</strong></li>
-    <!-- Gradering -->
-    <li>Should combine parental benefit with work: <strong>No</strong></li><!-- Overføring -->
     <li></li>
-    <!-- Opphold -->
-    <li></li>
-    <!-- Utsettelse -->
-    <li></li>
+    <li>Should combine parental benefit with work: <strong>No</strong></li><li></li>
     <li></li>
 </ul>
 </div>

@@ -39,25 +39,25 @@
   "dekningsgrad": "80",
   "uttaksplan": {
     "ønskerJustertUttakVedFødsel": true,
-    "uttaksperioder": [
+    "perioder": [
       {
-        "type": "uttak",
         "fom": "2025-09-18",
         "tom": "2025-12-12",
-        "konto": "FEDREKVOTE",
-        "ønskerSamtidigUttak": false,
-        "ønskerFlerbarnsdager": true,
-        "ønskerGradering": false
+        "søker": {
+          "forelder": "FAR_MEDMOR",
+          "kontoType": "FEDREKVOTE",
+          "flerbarnsdager": true
+        }
       },
       {
-        "type": "uttak",
         "fom": "2025-12-15",
         "tom": "2025-12-31",
-        "konto": "FELLESPERIODE",
-        "morsAktivitetIPerioden": "ARBEID",
-        "ønskerSamtidigUttak": false,
-        "ønskerFlerbarnsdager": false,
-        "ønskerGradering": false
+        "søker": {
+          "forelder": "FAR_MEDMOR",
+          "kontoType": "FELLESPERIODE",
+          "morsAktivitet": "ARBEID",
+          "flerbarnsdager": false
+        }
       }
     ]
   },

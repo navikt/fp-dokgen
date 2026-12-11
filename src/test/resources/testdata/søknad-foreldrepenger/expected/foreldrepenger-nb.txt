@@ -66,38 +66,22 @@ Perioden som starter på termin blir endret til å starte fra fødselsdato når 
 <div class="no-page-break">
 <strong>Medmorkvote 18.09.2025 - 12.12.2025 (62 virkedager)</strong>
 <ul style="margin-top: -10px;">
-    <!-- Uttaksperiode spesifikke attributter -->
     <li></li>
-    <li></li>
-    <li>Skal annen forelder ha foreldrepenger i samme periode: <strong>Nei</strong></li>
+    <li></li><li></li>
     <li></li>
     <li>Skal bruke flerbarnsdager: <strong>Ja</strong></li>
-    <!-- Gradering -->
-    <li>Skal kombinere foreldrepengene med arbeid: <strong>Nei</strong></li><!-- Overføring -->
-    <li></li>
-    <!-- Opphold -->
-    <li></li>
-    <!-- Utsettelse -->
-    <li></li>
+    <li>Skal kombinere foreldrepengene med arbeid: <strong>Nei</strong></li><li></li>
     <li></li>
 </ul>
 </div>
 <div class="no-page-break">
 <strong>Fellesperiode 15.12.2025 - 31.12.2025 (13 virkedager)</strong>
 <ul style="margin-top: -10px;">
-    <!-- Uttaksperiode spesifikke attributter -->
     <li>Hvilken del av foreldrepengene tas ut: Fellesperiode med aktivitetskrav</li>
-    <li>Mors aktivitet i perioden: Arbeid</li>
-    <li>Skal annen forelder ha foreldrepenger i samme periode: <strong>Nei</strong></li>
+    <li>Mors aktivitet i perioden: Arbeid</li><li></li>
     <li></li>
-    <li>Skal bruke flerbarnsdager: <strong>Nei</strong></li>
-    <!-- Gradering -->
-    <li>Skal kombinere foreldrepengene med arbeid: <strong>Nei</strong></li><!-- Overføring -->
     <li></li>
-    <!-- Opphold -->
-    <li></li>
-    <!-- Utsettelse -->
-    <li></li>
+    <li>Skal kombinere foreldrepengene med arbeid: <strong>Nei</strong></li><li></li>
     <li></li>
 </ul>
 </div>

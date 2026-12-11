@@ -1,109 +1,75 @@
-{{#neq uttaksplan.perioder undefined}}
-{{> søknad-foreldrepenger/felles_uttaksplan_nn perioder=(søkerperioder uttaksplan.perioder)}}
-{{else}}
-<div class="no-page-break">
-
-## Planen din
-{{#if saksnummer~}}
-Du har søkt om endring frå og med {{norwegian-date uttaksplan.uttaksperioder.0.fom}}{{#if dekningsgrad}} og har {{dekningsgrad}} prosent dekningsgrad{{/if}}. Planen viser berre endringane du har søkt og ikkje det du er innvilga tidlegare.
-{{~else~}}
-{{#if dekningsgrad}}Du har søkt om {{dekningsgrad}} prosent foreldrepengar.{{/if}}
-{{~/if}}
-{{#if uttaksplan.ønskerJustertUttakVedFødsel}}Perioden som startar på termin vert endra til å starte frå fødselsdato når barnet blir født: {{#eq uttaksplan.ønskerJustertUttakVedFødsel true}}Ja{{else}}Nei{{/eq}}{{/if}}
-</div>
-
-{{~#*inline "konto-formater"~}}
-{{#switch konto}}
-    {{~#case "FEDREKVOTE"~}}{{#if (and (neq brukFedrekvote true) (eq ../rolle "MEDMOR"))~}}Medmorkvote{{~else~}}Fedrekvote{{~/if}}{{~/case~}}
+{{~#*inline "felles-konto"~}}
+{{#switch søker.kontoType}}
+    {{~#case "FEDREKVOTE"~}}{{#eq @root.rolle "MEDMOR"}}Medmorkvote{{else}}Fedrekvote{{/eq}}{{~/case~}}
     {{~#case "MØDREKVOTE"~}}Mødrekvote{{~/case~}}
     {{~#case "FELLESPERIODE"~}}Fellesperiode{{~/case~}}
     {{~#case "FORELDREPENGER_FØR_FØDSEL"~}}Foreldrepengar før fødsel{{~/case~}}
     {{~#case "FORELDREPENGER"~}}Foreldrepengar{{~/case~}}
 {{/switch}}
 {{~/inline~}}
-
-{{~#*inline "mors-aktivitet"~}}
-    {{#switch morsAktivitetIPerioden}}
-        {{~#case "ARBEID"~}}Arbeid{{~/case~}}
-        {{~#case "UTDANNING"~}}Utdanning{{~/case~}}
-        {{~#case "KVALPROG"~}}Kvalifiseringsprogram{{~/case~}}
-        {{~#case "INTROPROG"~}}Introduksjonsprogram{{~/case~}}
-        {{~#case "TRENGER_HJELP"~}}Treng hjelp{{~/case~}}
-        {{~#case "INNLAGT"~}}Innlagt på helseinstitusjon{{~/case~}}
-        {{~#case "ARBEID_OG_UTDANNING"~}}Arbeid og utdanning{{~/case~}}
-        {{~#case "UFØRE"~}}uføretrygda{{~/case~}}
-        {{~#case "IKKE_OPPGITT"~}}Ikkje oppgitt{{~/case~}}
-    {{/switch}}
+{{~#*inline "felles-mors-aktivitet"~}}
+{{#switch søker.morsAktivitet}}
+    {{~#case "ARBEID"~}}Arbeid{{~/case~}}
+    {{~#case "UTDANNING"~}}Utdanning{{~/case~}}
+    {{~#case "KVALPROG"~}}Kvalifiseringsprogram{{~/case~}}
+    {{~#case "INTROPROG"~}}Introduksjonsprogram{{~/case~}}
+    {{~#case "TRENGER_HJELP"~}}For sjuk til å ta seg av barnet{{~/case~}}
+    {{~#case "INNLAGT"~}}Innlagt på helseinstitusjon{{~/case~}}
+    {{~#case "ARBEID_OG_UTDANNING"~}}Arbeid og utdanning{{~/case~}}
+    {{~#case "UFØRE"~}}uføretrygda{{~/case~}}
+    {{~#case "IKKE_OPPGITT"~}}Ikkje oppgitt{{~/case~}}
+{{/switch}}
 {{~/inline~}}
-
-{{#with uttaksplan}}
-{{#each uttaksperioder}}
 <div class="no-page-break">
-{{#if (and (eq type "utsettelse") (eq årsak "FRI") (eq morsAktivitetIPerioden undefined))}}
+
+## Planen din
+{{#if saksnummer~}}
+Du har søkt om endring{{#each (søkerperioder uttaksplan.perioder)}}{{#if @first}}{{#if fom}} frå og med {{norwegian-date fom}}{{/if}}{{/if}}{{/each}}{{#if dekningsgrad}} og har {{dekningsgrad}} prosent dekningsgrad{{/if}}. Planen viser berre endringane du har søkt og ikkje det du er innvilga tidlegare.
+{{~else~}}
+{{#if dekningsgrad}}Du har søkt om {{dekningsgrad}} prosent foreldrepengar.{{/if}}
+{{~/if}}
+{{#if uttaksplan.ønskerJustertUttakVedFødsel}}Perioden som startar på termin vert endra til å starte frå fødselsdato når barnet blir født: {{#eq uttaksplan.ønskerJustertUttakVedFødsel true}}Ja{{else}}Nei{{/eq}}{{/if}}
+</div>
+
+{{#each (søkerperioder uttaksplan.perioder)}}
+<div class="no-page-break">
+{{#if (and (eq søker.utsettelseÅrsak "FRI") (eq søker.morsAktivitet undefined))}}
 <strong>Periode utan uttak {{norwegian-date fom}} - {{norwegian-date tom}}</strong>
-{{else if (and konto (eq type "overføring"))}}
-<strong>Overføring av {{> konto-formater brukFedrekvote=true}} {{norwegian-date fom}} - {{norwegian-date tom}} ({{antall-virkedager fom tom}} virkedager)</strong>
-{{else if konto}}
-<strong>{{> konto-formater}} {{norwegian-date fom}} - {{norwegian-date tom}} ({{antall-virkedager fom tom}} virkedager)</strong>
+{{else if søker.utsettelseÅrsak}}
+<strong>Utsetjing {{norwegian-date fom}} - {{norwegian-date tom}}</strong>
 {{else}}
-<strong>Utsettelse {{norwegian-date fom}} - {{norwegian-date tom}}</strong>
+<strong>{{#if søker.overføringÅrsak}}Overføring av {{/if}}{{> felles-konto}} {{norwegian-date fom}} - {{norwegian-date tom}} ({{antall-virkedager fom tom}} verkedagar)</strong>
 {{/if}}
 <ul style="margin-top: -10px;">
-    <!-- Uttaksperiode spesifikke attributter -->
-    <li>{{#if (and konto morsAktivitetIPerioden)}}Kva del av foreldrepengane vert tatt ut: {{> konto-formater}} {{#eq morsAktivitetIPerioden "IKKE_OPPGITT"}}utan{{else}}med{{/eq}} aktivitetskrav{{/if}}</li>
-    <li>{{#if (and morsAktivitetIPerioden (neq morsAktivitetIPerioden "IKKE_OPPGITT"))}}Moras aktivitet i perioden: {{> mors-aktivitet}}{{/if}}</li>
-    <li>{{> utils/sporsmal-svar-ja-nei value=ønskerSamtidigUttak label="Skal annan forelder ha foreldrepengar i same periode"}}</li>
-    <li>{{#if (and (eq ønskerSamtidigUttak true) samtidigUttakProsent)}}Din prosent med foreldrepengar: {{trim-decimal samtidigUttakProsent}}{{/if}}</li>
-    <li>{{> utils/sporsmal-svar-ja-nei value=ønskerFlerbarnsdager label="Skal bruke fleirbarnsdager"}}</li>
-    <!-- Gradering -->
-    <li>{{> utils/sporsmal-svar-ja-nei value=ønskerGradering label="Skal kombinere foreldrepengane med arbeid"}}</li>
-{{~#with gradering}}
-    <li>{{#eq erArbeidstaker true}}{{#each orgnumre}}Kor skal du jobbe: {{#arbeidsforhold-fra-orgnummer this ../søkerinfo.arbeidsforhold}}{{navn}} ({{orgnummer}}){{/arbeidsforhold-fra-orgnummer}}{{/each}}{{/eq}}</li><!-- TODO: Alltid orgnumre.[0] også.. -->
-    <li>{{#eq erFrilanser true}}Jobbar som: Frilansar{{/eq}}</li>
-    <li>{{#eq erSelvstendig true}}Jobbar som: Sjølvstendig næringsdrivande{{/eq}}</li>
-    <li>{{#if stillingsprosent}}Oppgitt prosent i arbeid: {{trim-decimal stillingsprosent}}{{/if}}</li>
-{{/with~}}
-    <!-- Overføring -->
-    <li>
-        {{~#eq type "overføring"}}
-        Årsak til overføring av kvote: {{#switch årsak}}
+    <li>{{#if (and søker.morsAktivitet (or (eq søker.kontoType "FELLESPERIODE") (eq søker.kontoType "FORELDREPENGER")))}}Kva del av foreldrepengane vert tatt ut: {{> felles-konto}} {{#eq søker.morsAktivitet "IKKE_OPPGITT"}}utan{{else}}med{{/eq}} aktivitetskrav{{/if}}</li>
+    <li>{{#if (and søker.morsAktivitet (neq søker.morsAktivitet "IKKE_OPPGITT"))}}{{#if (and (eq søker.kontoType "FEDREKVOTE") (or (eq søker.morsAktivitet "TRENGER_HJELP") (eq søker.morsAktivitet "INNLAGT")))}}Årsak: {{#eq søker.morsAktivitet "TRENGER_HJELP"}}Mor er for sjuk til å ta seg av barnet{{else}}Mor er innlagt på helseinstitusjon{{/eq}}{{else}}Moras aktivitet i perioden: {{> felles-mors-aktivitet}}{{/if}}{{/if}}</li>
+    {{~#unless (or søker.utsettelseÅrsak søker.overføringÅrsak)~}}
+    <li>{{#neq søker.samtidigUttak undefined}}{{> utils/sporsmal-svar-ja-nei value=true label="Skal annan forelder ha foreldrepengar i same periode"}}{{/neq}}</li>
+    <li>{{#neq søker.samtidigUttak undefined}}Din prosent med foreldrepengar: {{trim-decimal søker.samtidigUttak}}{{/neq}}</li>
+    <li>{{#if søker.flerbarnsdager}}{{> utils/sporsmal-svar-ja-nei value=true label="Skal bruke fleirbarnsdagar"}}{{/if}}</li>
+    <li>{{> utils/sporsmal-svar-ja-nei value=(neq søker.gradering undefined) label="Skal kombinere foreldrepengane med arbeid"}}</li>
+    {{~/unless~}}
+    {{~#with søker.gradering~}}
+    <li>{{#eq aktivitet.type "ORDINÆRT_ARBEID"}}Kor skal du jobbe: {{#if aktivitet.arbeidsgiverNavn}}{{aktivitet.arbeidsgiverNavn}}{{#if aktivitet.arbeidsgiver.id}} ({{aktivitet.arbeidsgiver.id}}){{/if}}{{else}}{{#arbeidsforhold-fra-orgnummer aktivitet.arbeidsgiver.id @root.søkerinfo.arbeidsforhold}}{{navn}} ({{orgnummer}}){{/arbeidsforhold-fra-orgnummer}}{{/if}}{{/eq}}</li>
+    <li>{{#eq aktivitet.type "FRILANS"}}Jobbar som: Frilansar{{/eq}}</li>
+    <li>{{#eq aktivitet.type "SELVSTENDIG_NÆRINGSDRIVENDE"}}Jobbar som: Sjølvstendig næringsdrivande{{/eq}}</li>
+    <li>Oppgitt prosent i arbeid: {{trim-decimal arbeidstidprosent}}</li>
+    {{~/with~}}
+    <li>{{#if søker.overføringÅrsak}}Årsak til overføring av kvote: {{#switch søker.overføringÅrsak}}
         {{~#case "INSTITUSJONSOPPHOLD_ANNEN_FORELDER"~}}Annan forelder er innlagt på helseinstitusjon{{~/case~}}
         {{~#case "SYKDOM_ANNEN_FORELDER"~}}Annan forelder er for sjuk til å ta seg av barnet{{~/case~}}
-        {{~#case "ALENEOMSORG"~}}Aleneomsorg{{~/case~}}
+        {{~#case "ALENEOMSORG"~}}Aleineomsorg{{~/case~}}
         {{~#case "IKKE_RETT_ANNEN_FORELDER"~}}Annan forelder har ikkje rett til foreldrepengar{{~/case~}}
-        {{/switch}}
-        {{/eq~}}
-    </li>
-    <!-- Opphold -->
-    <li>
-        {{~#if (and (eq type "opphold") (neq årsak "INGEN"))}}
-        Årsak til opphald: {{#switch årsak}}
-            {{~#case "UTTAK_MØDREKVOTE_ANNEN_FORELDER"~}}Den andre forelderen skal ta ut eigen kvote{{~/case~}}
-            {{~#case "UTTAK_FEDREKVOTE_ANNEN_FORELDER"~}}Den andre forelderen skal ta ut eigen kvote{{~/case~}}
-            {{~#case "UTTAK_FORELDREPENGER_ANNEN_FORELDER"~}}Den andre forelderen skal ta foreldrepengar{{~/case~}}
-            {{~#case "UTTAK_FELLESP_ANNEN_FORELDER"~}}Den andre forelderen skal ta ut fellesperiode{{~/case~}}
-        {{/switch}}
-        {{/if~}}
-    </li>
-    <!-- Utsettelse -->
-    <li>
-        {{~#if (and (eq type "utsettelse") (neq årsak "FRI"))}}
-        Årsak til utsettelse: {{#switch årsak}}
-            {{~#case "ARBEID"~}}Arbeid{{~/case~}}
-            {{~#case "LOVBESTEMT_FERIE"~}}Lovbestemt ferie{{~/case~}}
-            {{~#case "SYKDOM"~}}Eg er for sjuk til å ta av meg barnet{{~/case~}}
-            {{~#case "INSTITUSJONSOPPHOLD_SØKER"~}}Eg er innlagt på helseinstitusjon{{~/case~}}
-            {{~#case "INSTITUSJONSOPPHOLD_BARNET"~}}Barnet er innlagt på helseinstitusjon{{~/case~}}
-            {{~#case "HV_OVELSE"~}}Øving i Heimevernet{{~/case~}}
-            {{~#case "NAV_TILTAK"~}}Tiltakspengar Nav{{~/case~}}
-        {{/switch}}
-        {{/if~}}
-    </li>
-    <li>
-        {{~#if (and (eq årsak "LOVBESTEMT_FERIE") (eq type "utsettelse"))}}Skal jobbe som arbeidstakar: <strong>{{#eq erArbeidstaker true}}Ja{{else}}Nei{{/eq}}</strong>{{/if~}}
-    </li>
+    {{/switch}}{{/if}}</li>
+    <li>{{#if (and søker.utsettelseÅrsak (neq søker.utsettelseÅrsak "FRI"))}}Årsak til utsetjing: {{#switch søker.utsettelseÅrsak}}
+        {{~#case "ARBEID"~}}Arbeid{{~/case~}}
+        {{~#case "FERIE"~}}Ferie{{~/case~}}
+        {{~#case "SØKER_SYKDOM"~}}Eg er for sjuk til å ta meg av barnet{{~/case~}}
+        {{~#case "SØKER_INNLAGT"~}}Eg er innlagt på helseinstitusjon{{~/case~}}
+        {{~#case "BARN_INNLAGT"~}}Barnet er innlagt på helseinstitusjon{{~/case~}}
+        {{~#case "HV_ØVELSE"~}}Øving i Heimevernet{{~/case~}}
+        {{~#case "NAV_TILTAK"~}}Tiltakspengar Nav{{~/case~}}
+    {{/switch}}{{/if}}</li>
 </ul>
 </div>
 {{/each}}
-{{/with}}
-{{/neq}}

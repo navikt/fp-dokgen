@@ -101,80 +101,100 @@
     }
   },
   "uttaksplan": {
-    "uttaksperioder": [
+    "perioder": [
       {
-        "type": "uttak",
         "fom": "2025-08-23",
         "tom": "2025-09-07",
-        "konto": "FORELDREPENGER_FØR_FØDSEL"
-      },
-      {
-        "type": "utsettelse",
-        "fom": "2025-09-08",
-        "tom": "2025-09-19",
-        "årsak": "FRI",
-        "morsAktivitetIPerioden": "ARBEID",
-        "erArbeidstaker": true
-      },
-      {
-        "type": "utsettelse",
-        "fom": "2025-09-01",
-        "tom": "2025-09-19",
-        "årsak": "FRI",
-        "erArbeidstaker": true
-      },
-      {
-        "type": "uttak",
-        "fom": "2025-09-15",
-        "tom": "2025-09-26",
-        "konto": "FEDREKVOTE",
-        "ønskerSamtidigUttak": false,
-        "ønskerFlerbarnsdager": false,
-        "samtidigUttakProsent": 100.0,
-        "ønskerGradering": false
-      },
-      {
-        "type": "uttak",
-        "fom": "2025-09-15",
-        "tom": "2025-09-26",
-        "konto": "FELLESPERIODE",
-        "morsAktivitetIPerioden": "ARBEID",
-        "ønskerGradering": false
-      },
-      {
-        "type": "uttak",
-        "fom": "2025-09-15",
-        "tom": "2025-09-26",
-        "konto": "FELLESPERIODE",
-        "ønskerGradering": false
-      },
-      {
-        "type": "uttak",
-        "fom": "2025-09-26",
-        "tom": "2026-01-15",
-        "konto": "FELLESPERIODE",
-        "morsAktivitetIPerioden": "ARBEID",
-        "ønskerGradering": true,
-        "gradering": {
-          "stillingsprosent": 50.0,
-          "erArbeidstaker": true,
-          "orgnumre": [
-            "12312312"
-          ]
+        "søker": {
+          "forelder": "MOR",
+          "kontoType": "FORELDREPENGER_FØR_FØDSEL",
+          "flerbarnsdager": false
         }
       },
       {
-        "type": "uttak",
+        "fom": "2025-09-08",
+        "tom": "2025-09-19",
+        "søker": {
+          "forelder": "MOR",
+          "utsettelseÅrsak": "FRI",
+          "morsAktivitet": "ARBEID",
+          "flerbarnsdager": false
+        }
+      },
+      {
+        "fom": "2025-09-01",
+        "tom": "2025-09-19",
+        "søker": {
+          "forelder": "MOR",
+          "utsettelseÅrsak": "FRI",
+          "flerbarnsdager": false
+        }
+      },
+      {
+        "fom": "2025-09-15",
+        "tom": "2025-09-26",
+        "søker": {
+          "forelder": "MOR",
+          "kontoType": "FEDREKVOTE",
+          "flerbarnsdager": false
+        }
+      },
+      {
+        "fom": "2025-09-15",
+        "tom": "2025-09-26",
+        "søker": {
+          "forelder": "MOR",
+          "kontoType": "FELLESPERIODE",
+          "morsAktivitet": "ARBEID",
+          "flerbarnsdager": false
+        }
+      },
+      {
+        "fom": "2025-09-15",
+        "tom": "2025-09-26",
+        "søker": {
+          "forelder": "MOR",
+          "kontoType": "FELLESPERIODE",
+          "flerbarnsdager": false
+        }
+      },
+      {
+        "fom": "2025-09-26",
+        "tom": "2026-01-15",
+        "søker": {
+          "forelder": "MOR",
+          "kontoType": "FELLESPERIODE",
+          "gradering": {
+            "arbeidstidprosent": 50.0,
+            "aktivitet": {
+              "type": "ORDINÆRT_ARBEID",
+              "arbeidsgiver": {
+                "id": "12312312",
+                "type": "ORGANISASJON"
+              }
+            }
+          },
+          "morsAktivitet": "ARBEID",
+          "flerbarnsdager": false
+        }
+      },
+      {
         "fom": "2026-03-20",
         "tom": "2026-10-15",
-        "konto": "FEDREKVOTE",
-        "ønskerGradering": true,
-        "gradering": {
-          "stillingsprosent": 50.0,
-          "erArbeidstaker": true,
-          "orgnumre": [
-            "987654321"
-          ]
+        "søker": {
+          "forelder": "MOR",
+          "kontoType": "FEDREKVOTE",
+          "gradering": {
+            "arbeidstidprosent": 50.0,
+            "aktivitet": {
+              "type": "ORDINÆRT_ARBEID",
+              "arbeidsgiver": {
+                "id": "987654321",
+                "type": "ORGANISASJON"
+              }
+            }
+          },
+          "flerbarnsdager": false
         }
       }
     ]
