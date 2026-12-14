@@ -1,11 +1,7 @@
 package no.nav.foreldrepenger.fpdokgen.server.app.api;
 
-import java.util.HashMap;
 import java.util.HashSet;
-import java.util.Map;
 import java.util.Set;
-
-import org.glassfish.jersey.server.ServerProperties;
 
 import jakarta.ws.rs.ApplicationPath;
 import jakarta.ws.rs.core.Application;
@@ -32,16 +28,6 @@ public class ApiConfig extends Application {
 
     private Set<Class<?>> getApplicationClasses() {
         return Set.of(DokumentGeneratorRestTjeneste.class);
-    }
-
-    @Override
-    public Map<String, Object> getProperties() {
-        Map<String, Object> properties = new HashMap<>();
-        // Ref Jersey doc
-        properties.put(ServerProperties.BV_SEND_ERROR_IN_RESPONSE, true);
-        properties.put(ServerProperties.PROCESSING_RESPONSE_ERRORS_ENABLED, true);
-        properties.put("jersey.config.server.wadl.disableWadl", true);
-        return properties;
     }
 
 }
